@@ -2,12 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/widget_previews.dart';
 
 class FormNilaiMhsPage extends StatefulWidget {
-  @Preview(
-      name: 'Roni',
-      textScaleFactor: 1.0,
-      brightness: Brightness.light
-  )
-
+  @Preview(name: 'Roni', textScaleFactor: 1.0, brightness: Brightness.light)
   const FormNilaiMhsPage({super.key});
 
   @override
@@ -29,7 +24,7 @@ class _FormNilaiMhsPageState extends State<FormNilaiMhsPage> {
   final _formKey = GlobalKey<FormState>();
 
   //variable Program studi
-  static const listProgramStudi = [
+  List<String> listProgramStudi = [
     "Manajemen Informatika",
     "Teknik Komputer",
     "Teknologi Rekayasa Perangkat Lunak",
@@ -37,6 +32,8 @@ class _FormNilaiMhsPageState extends State<FormNilaiMhsPage> {
   ];
 
   String? valProgramStudi, valJekel;
+
+  String? errorJekel;
 
   bool hadir = false;
   bool tugas = false;
@@ -106,8 +103,8 @@ class _FormNilaiMhsPageState extends State<FormNilaiMhsPage> {
                     filled: true,
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(10),
-                      borderSide: BorderSide.none
-                    )
+                      borderSide: BorderSide.none,
+                    ),
                   ),
 
                   validator: (val) {
@@ -238,6 +235,7 @@ class _FormNilaiMhsPageState extends State<FormNilaiMhsPage> {
                   onChanged: (val) {
                     setState(() {
                       valJekel = val;
+                      errorJekel = null;
                     });
                   },
                   child: Row(
@@ -258,6 +256,14 @@ class _FormNilaiMhsPageState extends State<FormNilaiMhsPage> {
                     ],
                   ),
                 ),
+                if (errorJekel != null)
+                  Padding(
+                    padding: const EdgeInsets.only(left: 16),
+                    child: Text(
+                      errorJekel!,
+                      style: TextStyle(color: Colors.red),
+                    ),
+                  ),
 
                 SizedBox(height: 20),
                 ElevatedButton(
@@ -276,7 +282,7 @@ class _FormNilaiMhsPageState extends State<FormNilaiMhsPage> {
 
                           nilaiAkhir(nHd, nTgs, nUts, nUas);
 
-                          final pilKegiatanKuliah = [
+                          List<String> pilKegiatanKuliah = [
                             if (hadir) "Hadir/Aktif",
                             if (tugas) "Tugas/Latihan",
                             if (uts) "UTS",
@@ -292,11 +298,10 @@ class _FormNilaiMhsPageState extends State<FormNilaiMhsPage> {
                               "Nilai Huruf : $nH";
                         });
                       } else {
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          SnackBar(
-                            content: Text("Silahkan Pilih Jenis Kelamin"),
-                          ),
-                        );
+                        setState(() {
+                          errorJekel = "Jenis kelamin wajib dipilih";
+                        });
+                        return;
                       }
                     }
                   },

@@ -1,5 +1,8 @@
 import 'package:belajar_flutter_mi2c/api/providers/meal_provider.dart';
 import 'package:belajar_flutter_mi2c/api/views/meal_page.dart';
+import 'package:belajar_flutter_mi2c/data/detail_page.dart';
+import 'package:belajar_flutter_mi2c/form/form_nilai_mhs_page.dart';
+import 'package:belajar_flutter_mi2c/map/single_map_page.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -21,7 +24,7 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       title: 'Flutter Demo',
       theme: ThemeData(colorScheme: .fromSeed(seedColor: Colors.deepPurple)),
-      home: const MealPage(),
+      home: const FormNilaiMhsPage(),
       debugShowCheckedModeBanner: false,
     );
   }
