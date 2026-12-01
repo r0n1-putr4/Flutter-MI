@@ -134,11 +134,8 @@ class _FormNilaiMhsPageState extends State<FormNilaiMhsPage> {
                       valProgramStudi = val;
                     });
                   },
-                  validator: (val) {
-                    if (val == null || val.isEmpty) {
-                      return "Program Studi Wajib di pilih";
-                    }
-                    return null;
+                  validator: (val){
+                    return val==null ? "Silahkan Pilih Prodi" : null;
                   },
                 ),
                 Text("Kegiatan Kuliah"),
@@ -265,12 +262,9 @@ class _FormNilaiMhsPageState extends State<FormNilaiMhsPage> {
                   ),
                 ),
                 if (errorJekel != null)
-                  Padding(
-                    padding: const EdgeInsets.only(left: 16),
-                    child: Text(
-                      errorJekel!,
-                      style: TextStyle(color: Colors.red),
-                    ),
+                  Text(
+                    errorJekel!,
+                    style: TextStyle(color: Colors.red),
                   ),
 
                 SizedBox(height: 20),
