@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/widget_previews.dart';
 
 class FormNilaiMhsPage extends StatefulWidget {
-  @Preview(name: 'Roni', textScaleFactor: 1.0, brightness: Brightness.light)
   const FormNilaiMhsPage({super.key});
 
   @override
@@ -33,7 +32,7 @@ class _FormNilaiMhsPageState extends State<FormNilaiMhsPage> {
 
   String? valProgramStudi, valJekel;
 
-  String? errorJekel;
+  String? errorJekel, errorUjian;
 
   bool hadir = false;
   bool tugas = false;
@@ -200,6 +199,15 @@ class _FormNilaiMhsPageState extends State<FormNilaiMhsPage> {
                   ],
                 ),
 
+                if (errorUjian != null)
+                  Padding(
+                    padding: const EdgeInsets.only(left: 16),
+                    child: Text(
+                      errorUjian!,
+                      style: TextStyle(color: Colors.red),
+                    ),
+                  ),
+
                 Text("Nilai Kehadiran"),
                 TextFormField(
                   controller: nilaiHadirController,
@@ -272,38 +280,49 @@ class _FormNilaiMhsPageState extends State<FormNilaiMhsPage> {
                     foregroundColor: Colors.white,
                   ),
                   onPressed: () {
-                    if (_formKey.currentState!.validate()) {
-                      if (valJekel != null) {
-                        setState(() {
-                          double nHd = double.parse(nilaiHadirController.text);
-                          double nTgs = double.parse(nilaiTugasController.text);
-                          double nUts = double.parse(nilaiUtsController.text);
-                          double nUas = double.parse(nilaiUasController.text);
+                    // 1. validasi form (TextFormField & Dropdown)
+                    bool formValid = _formKey.currentState!.validate();
 
-                          nilaiAkhir(nHd, nTgs, nUts, nUas);
+                    // 2. validasi jenis kelamin & kegiatan kuliah
+                    bool jekelValid = valJekel != null;
+                    bool kegiatanValid = hadir || tugas || uts || uas;
 
-                          List<String> pilKegiatanKuliah = [
-                            if (hadir) "Hadir/Aktif",
-                            if (tugas) "Tugas/Latihan",
-                            if (uts) "UTS",
-                            if (uas) "UAS",
-                          ];
-                          hasil =
-                              "NIM : ${nimController.text}\n"
-                              "Nama : ${namaController.text}\n"
-                              "Program Studi : $valProgramStudi\n"
-                              "Jenis Kelamin : $valJekel\n"
-                              "Kegiatan Kuliah : ${pilKegiatanKuliah.join(", ")}\n"
-                              "Nilai Akhir : $nA\n"
-                              "Nilai Huruf : $nH";
-                        });
-                      } else {
-                        setState(() {
-                          errorJekel = "Jenis kelamin wajib dipilih";
-                        });
-                        return;
-                      }
+                    setState(() {
+                      errorJekel = jekelValid
+                          ? null
+                          : "Jenis kelamin wajib dipilih";
+                      errorUjian = kegiatanValid
+                          ? null
+                          : "Pilih minimal satu Kegiatan Kuliah";
+                    });
+
+                    // 3. berhenti jika ada yang tidak valid
+                    if (!formValid || !jekelValid || !kegiatanValid) {
+                      return;
                     }
+                    setState(() {
+                      double nHd = double.parse(nilaiHadirController.text);
+                      double nTgs = double.parse(nilaiTugasController.text);
+                      double nUts = double.parse(nilaiUtsController.text);
+                      double nUas = double.parse(nilaiUasController.text);
+
+                      nilaiAkhir(nHd, nTgs, nUts, nUas);
+
+                      List<String> pilKegiatanKuliah = [
+                        if (hadir) "Hadir/Aktif",
+                        if (tugas) "Tugas/Latihan",
+                        if (uts) "UTS",
+                        if (uas) "UAS",
+                      ];
+                      hasil =
+                          "NIM : ${nimController.text}\n"
+                          "Nama : ${namaController.text}\n"
+                          "Program Studi : $valProgramStudi\n"
+                          "Jenis Kelamin : $valJekel\n"
+                          "Kegiatan Kuliah : ${pilKegiatanKuliah.join(", ")}\n"
+                          "Nilai Akhir : $nA\n"
+                          "Nilai Huruf : $nH";
+                    });
                   },
                   child: Text("SIMPAN"),
                 ),
