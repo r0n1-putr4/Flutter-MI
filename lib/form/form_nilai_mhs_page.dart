@@ -155,6 +155,8 @@ class _FormNilaiMhsPageState extends State<FormNilaiMhsPage> {
                   },
                 ),
 
+                SizedBox(height: 10),
+                Text("Tanggal Lahir"),
                 TextFormField(
                   onTap: () {
                     selectDate();
@@ -164,8 +166,8 @@ class _FormNilaiMhsPageState extends State<FormNilaiMhsPage> {
                     return val!.isEmpty ? "tidak boleh kosong" : null;
                   },
                   decoration: InputDecoration(
-                    hintText: "2334545467",
-                    prefixIcon: Icon(Icons.person, color: Colors.red),
+                    hintText: "dd-MM-yyyy",
+                    prefixIcon: Icon(Icons.date_range, color: Colors.red),
                     fillColor: Colors.grey.shade300,
                     filled: true,
                     border: OutlineInputBorder(
@@ -174,6 +176,8 @@ class _FormNilaiMhsPageState extends State<FormNilaiMhsPage> {
                     ),
                   ),
                 ),
+
+                SizedBox(height: 10,),
 
                 Text("Kegiatan Kuliah"),
                 Row(
