@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/widget_previews.dart';
+import 'package:intl/intl.dart';
 
 class FormNilaiMhsPage extends StatefulWidget {
   const FormNilaiMhsPage({super.key});
@@ -15,6 +16,7 @@ class _FormNilaiMhsPageState extends State<FormNilaiMhsPage> {
   TextEditingController nilaiTugasController = TextEditingController();
   TextEditingController nilaiUtsController = TextEditingController();
   TextEditingController nilaiUasController = TextEditingController();
+  TextEditingController tglLahir = TextEditingController();
 
   //variable
   String hasil = "";
@@ -29,6 +31,20 @@ class _FormNilaiMhsPageState extends State<FormNilaiMhsPage> {
     "Teknologi Rekayasa Perangkat Lunak",
     "Animasi",
   ];
+
+  Future selectDate() async {
+    DateTime? pickedDate = await showDatePicker(
+      context: context,
+      initialDate: DateTime.now(),
+      firstDate: DateTime(1950),
+      lastDate: DateTime(2100),
+    );
+    if (pickedDate != null) {
+      setState(() {
+        tglLahir.text = DateFormat("dd-MM-yyyy").format(pickedDate);
+      });
+    }
+  }
 
   String? valProgramStudi, valJekel;
 
@@ -134,10 +150,31 @@ class _FormNilaiMhsPageState extends State<FormNilaiMhsPage> {
                       valProgramStudi = val;
                     });
                   },
-                  validator: (val){
-                    return val==null ? "Silahkan Pilih Prodi" : null;
+                  validator: (val) {
+                    return val == null ? "Silahkan Pilih Prodi" : null;
                   },
                 ),
+
+                TextFormField(
+                  onTap: () {
+                    selectDate();
+                  },
+                  controller: tglLahir,
+                  validator: (val) {
+                    return val!.isEmpty ? "tidak boleh kosong" : null;
+                  },
+                  decoration: InputDecoration(
+                    hintText: "2334545467",
+                    prefixIcon: Icon(Icons.person, color: Colors.red),
+                    fillColor: Colors.grey.shade300,
+                    filled: true,
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(10),
+                      borderSide: BorderSide.none,
+                    ),
+                  ),
+                ),
+
                 Text("Kegiatan Kuliah"),
                 Row(
                   children: [
@@ -262,10 +299,7 @@ class _FormNilaiMhsPageState extends State<FormNilaiMhsPage> {
                   ),
                 ),
                 if (errorJekel != null)
-                  Text(
-                    errorJekel!,
-                    style: TextStyle(color: Colors.red),
-                  ),
+                  Text(errorJekel!, style: TextStyle(color: Colors.red)),
 
                 SizedBox(height: 20),
                 ElevatedButton(

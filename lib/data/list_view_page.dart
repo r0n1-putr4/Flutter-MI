@@ -4,11 +4,6 @@ import 'package:flutter/widget_previews.dart';
 import 'detail_list_page.dart';
 
 class ListViewPage extends StatefulWidget {
-  @Preview(
-      name: 'Roni',
-      textScaleFactor: 2.0,
-      brightness: Brightness.light
-  )
   const ListViewPage({super.key});
 
   @override
@@ -76,7 +71,7 @@ class _ListViewPageState extends State<ListViewPage> {
           children: [
             TextFormField(
               controller: cariBeritaController,
-              onChanged: (val){
+              onChanged: (val) {
                 prosesCari(val);
               },
               decoration: InputDecoration(
@@ -90,79 +85,85 @@ class _ListViewPageState extends State<ListViewPage> {
               ),
             ),
             hasilPencarian.isEmpty && cariBeritaController.text.isNotEmpty
-                ? Image.asset("images/img_not_found.jpeg") :
-            Expanded(
-              child: ListView.builder(
-                itemCount: hasilPencarian.isEmpty ? listBerita.length : hasilPencarian.length,
-                itemBuilder: (context, index) {
-                  Map<String, dynamic> itemBerita = hasilPencarian.isEmpty ? listBerita[index]:hasilPencarian[index];
-                  return GestureDetector(
-                    onTap: () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (_) => DetailListPage(itemBerita),
-                        ),
-                      );
-                    },
-                    child: Card(
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(10),
-                      ),
-                      elevation: 3,
-                      child: Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Expanded(
-                            child: ClipRRect(
+                ? Image.asset("images/img_not_found.jpeg")
+                : Expanded(
+                    child: ListView.builder(
+                      itemCount: hasilPencarian.isEmpty
+                          ? listBerita.length
+                          : hasilPencarian.length,
+                      itemBuilder: (context, index) {
+                        Map<String, dynamic> itemBerita = hasilPencarian.isEmpty
+                            ? listBerita[index]
+                            : hasilPencarian[index];
+                        return GestureDetector(
+                          onTap: () {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (_) => DetailListPage(itemBerita),
+                              ),
+                            );
+                          },
+                          child: Card(
+                            shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(10),
-                              child: Image.asset(itemBerita["gambar"]),
                             ),
-                          ),
-                          SizedBox(width: 5),
-                          Expanded(
-                            child: Column(
+                            elevation: 3,
+                            child: Row(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                Text(
-                                  itemBerita["judul"],
-                                  maxLines: 2,
-                                  overflow: TextOverflow.ellipsis,
-                                  style: TextStyle(
-                                    fontSize: 20,
-                                    fontWeight: FontWeight.bold,
+                                Expanded(
+                                  child: ClipRRect(
+                                    borderRadius: BorderRadius.circular(10),
+                                    child: Image.asset(itemBerita["gambar"]),
                                   ),
                                 ),
-                                SizedBox(height: 5),
-                                Text(
-                                  itemBerita['tanggal'],
-                                  style: TextStyle(fontSize: 12),
-                                ),
-                                SizedBox(height: 15),
-                                Row(
-                                  mainAxisAlignment: MainAxisAlignment.end,
-                                  children: [
-                                    Text(
-                                      "${itemBerita['rating']}",
-                                      style: TextStyle(fontSize: 15),
-                                    ),
-                                    Icon(
-                                      Icons.star,
-                                      color: Colors.yellow,
-                                      size: 20,
-                                    ),
-                                  ],
+                                SizedBox(width: 5),
+                                Expanded(
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Text(
+                                        itemBerita["judul"],
+                                        maxLines: 2,
+                                        overflow: TextOverflow.ellipsis,
+                                        style: TextStyle(
+                                          fontSize: 20,
+                                          fontWeight: FontWeight.bold,
+                                        ),
+                                      ),
+                                      SizedBox(height: 5),
+                                      Text(
+                                        itemBerita['tanggal'],
+                                        style: TextStyle(fontSize: 12),
+                                      ),
+                                      SizedBox(height: 15),
+                                      Row(
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.end,
+                                        children: [
+                                          Text(
+                                            "${itemBerita['rating']}",
+                                            style: TextStyle(fontSize: 15),
+                                          ),
+                                          Icon(
+                                            Icons.star,
+                                            color: Colors.yellow,
+                                            size: 20,
+                                          ),
+                                        ],
+                                      ),
+                                    ],
+                                  ),
                                 ),
                               ],
                             ),
                           ),
-                        ],
-                      ),
+                        );
+                      },
                     ),
-                  );
-                },
-              ),
-            ),
+                  ),
           ],
         ),
       ),
