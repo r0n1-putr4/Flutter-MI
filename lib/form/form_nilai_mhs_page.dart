@@ -36,8 +36,8 @@ class _FormNilaiMhsPageState extends State<FormNilaiMhsPage> {
     DateTime? pickedDate = await showDatePicker(
       context: context,
       initialDate: DateTime.now(),
-      firstDate: DateTime(1950),
-      lastDate: DateTime(2100),
+      firstDate: DateTime(DateTime.now().year - 5),
+      lastDate: DateTime.now(),
     );
     if (pickedDate != null) {
       setState(() {
