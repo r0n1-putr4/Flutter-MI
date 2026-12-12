@@ -13,7 +13,7 @@ class ListViewPage extends StatefulWidget {
 class _ListViewPageState extends State<ListViewPage> {
   List<Map<String, dynamic>> listBerita = [
     {
-      "judul": "Judul Satu",
+      "judul": "Judul Satu Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy e",
       "isi":
           "Lorem Ipsum Dolor Sit Amet, Consetetur Sadipscing Elitr, Sed Diam Nonumy Eirmod Tempor Invidunt Ut Labore Et Dol",
       "tanggal": "09 April 2026",
@@ -115,7 +115,7 @@ class _ListViewPageState extends State<ListViewPage> {
                                 Expanded(
                                   child: ClipRRect(
                                     borderRadius: BorderRadius.circular(10),
-                                    child: Image.asset(itemBerita["gambar"]),
+                                    child: Image.asset(itemBerita["gambar"],width: double.infinity,),
                                   ),
                                 ),
                                 SizedBox(width: 5),

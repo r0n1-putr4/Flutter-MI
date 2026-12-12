@@ -17,6 +17,7 @@ class _FormNilaiMhsPageState extends State<FormNilaiMhsPage> {
   TextEditingController nilaiUtsController = TextEditingController();
   TextEditingController nilaiUasController = TextEditingController();
   TextEditingController tglLahir = TextEditingController();
+  TextEditingController jamDaftar = TextEditingController();
 
   //variable
   String hasil = "";
@@ -42,6 +43,19 @@ class _FormNilaiMhsPageState extends State<FormNilaiMhsPage> {
     if (pickedDate != null) {
       setState(() {
         tglLahir.text = DateFormat("dd-MM-yyyy").format(pickedDate);
+      });
+    }
+  }
+
+  Future selectTime() async {
+    TimeOfDay? pickedTime = await showTimePicker(
+      context: context,
+      initialTime: TimeOfDay.now(),
+    );
+
+    if (pickedTime != null) {
+      setState(() {
+        jamDaftar.text = '${pickedTime.hour}:${pickedTime.minute.toString().padLeft(2, '0')}';
       });
     }
   }
@@ -162,6 +176,26 @@ class _FormNilaiMhsPageState extends State<FormNilaiMhsPage> {
                     selectDate();
                   },
                   controller: tglLahir,
+                  validator: (val) {
+                    return val!.isEmpty ? "tidak boleh kosong" : null;
+                  },
+                  decoration: InputDecoration(
+                    hintText: "dd-MM-yyyy",
+                    prefixIcon: Icon(Icons.date_range, color: Colors.red),
+                    fillColor: Colors.grey.shade300,
+                    filled: true,
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(10),
+                      borderSide: BorderSide.none,
+                    ),
+                  ),
+                ),
+
+                SizedBox(height: 10),
+                Text("Jam Daftar"),
+                TextFormField(
+                  onTap: selectTime,
+                  controller: jamDaftar,
                   validator: (val) {
                     return val!.isEmpty ? "tidak boleh kosong" : null;
                   },
