@@ -342,6 +342,7 @@ class _FormNilaiMhsPageState extends State<FormNilaiMhsPage> {
                 SizedBox(height: 20),
                 ElevatedButton(
                   style: ElevatedButton.styleFrom(
+                    minimumSize: Size(double.infinity, 50),
                     backgroundColor: Colors.green,
                     foregroundColor: Colors.white,
                   ),
