@@ -57,7 +57,6 @@ class _CategoryMealState extends State<CategoryMeal> {
           }
           // Menampilkan data
           else {
-            final data = snapshot.data!.categories;
             return GridView.builder(
               padding: EdgeInsets.all(10),
               gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
@@ -66,10 +65,10 @@ class _CategoryMealState extends State<CategoryMeal> {
                 mainAxisSpacing: 10,
               ),
 
-              itemCount: data.length,
+              itemCount: snapshot.data!.categories.length,
 
               itemBuilder: (context, index) {
-                Category item = data[index];
+                Category item = snapshot.data!.categories[index];
 
                 return Card(
                   child: Column(
