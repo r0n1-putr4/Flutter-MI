@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 
 class ModalMapPage extends StatefulWidget {
@@ -127,6 +128,20 @@ class _ModalMapPageState extends State<ModalMapPage> {
   );
   final double _zoom = 15.0;
 
+  //fungsi untuk membaca file
+  String? _pilihFileTheme;
+
+  Future<void> _loadTheme(String path) async {
+    String fileTheme = await rootBundle.loadString(path);
+    setState(() {
+      _pilihFileTheme = fileTheme;
+    });
+  }
+
+  void _loadThemeRetro() => _loadTheme("theme_map/retro_theme.json");
+
+  MapType _mapType = MapType.normal;
+
   Set<Marker> _createMarkers() {
     Set<Marker> markers = {};
     for (var hotel in listHotel) {
@@ -149,10 +164,56 @@ class _ModalMapPageState extends State<ModalMapPage> {
       body: Stack(
         children: [
           GoogleMap(
-            markers: _createMarkers(),
             initialCameraPosition: CameraPosition(
-              target: _koordinatCenter,
-              zoom: _zoom,
+              target: LatLng(-0.9407513848259412, 100.3758264004471),
+              zoom: 13,
+            ),
+            markers: _createMarkers(),
+            style: _pilihFileTheme,
+            mapType: _mapType,
+          ),
+          Positioned(
+            top: 40,
+            right: 10,
+            child: PopupMenuButton(
+              onSelected: (val) {
+                if (val == "retro") {
+                  _loadThemeRetro();
+                }
+              },
+              itemBuilder: (context) => [
+                PopupMenuItem(value: "retro", child: Text("Tema Retro")),
+                PopupMenuItem(value: "standard", child: Text("Tema Standard")),
+              ],
+            ),
+          ),
+          Positioned(
+            bottom: 16,
+            left: 16,
+            child: Column(
+              children: [
+                FloatingActionButton(
+                  onPressed: () {
+                    setState(() {
+                      _mapType = MapType.satellite;
+                    });
+                  },
+                  materialTapTargetSize: MaterialTapTargetSize.padded,
+                  backgroundColor: Colors.green,
+                  child: Icon(Icons.satellite, size: 36, color: Colors.white),
+                ),
+                SizedBox(height: 10),
+                FloatingActionButton(
+                  onPressed: () {
+                    setState(() {
+                      _mapType = MapType.normal;
+                    });
+                  },
+                  materialTapTargetSize: MaterialTapTargetSize.padded,
+                  backgroundColor: Colors.green,
+                  child: Icon(Icons.map, size: 36, color: Colors.white),
+                ),
+              ],
             ),
           ),
         ],
