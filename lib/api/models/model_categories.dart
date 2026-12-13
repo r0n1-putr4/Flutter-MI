@@ -1,21 +1,21 @@
-//  To parse this JSON data, do
+// To parse this JSON data, do
 //
-//  final modelCategories = modelCategoriesFromJson(jsonString);
-//  Kode tersebut berfungsi untuk mengubah data JSON menjadi object Dart
+//     final categoryModel = categoryModelFromJson(jsonString);
+
 import 'dart:convert';
 
-ModelCategories modelCategoriesFromJson(String str) => ModelCategories.fromJson(json.decode(str));
+CategoryModel categoryModelFromJson(String str) => CategoryModel.fromJson(json.decode(str));
 
-String modelCategoriesToJson(ModelCategories data) => json.encode(data.toJson());
+String categoryModelToJson(CategoryModel data) => json.encode(data.toJson());
 
-class ModelCategories {
+class CategoryModel {
   List<Category> categories;
 
-  ModelCategories({
+  CategoryModel({
     required this.categories,
   });
 
-  factory ModelCategories.fromJson(Map<String, dynamic> json) => ModelCategories(
+  factory CategoryModel.fromJson(Map<String, dynamic> json) => CategoryModel(
     categories: List<Category>.from(json["categories"].map((x) => Category.fromJson(x))),
   );
 

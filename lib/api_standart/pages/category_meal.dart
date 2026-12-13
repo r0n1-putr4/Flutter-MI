@@ -1,4 +1,4 @@
-import 'package:belajar_flutter_mi2c/api/models/model_categories.dart';
+import 'package:belajar_flutter_mi2c/api_standart/models/category_model.dart';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 
@@ -11,20 +11,20 @@ class CategoryMeal extends StatefulWidget {
 
 class _CategoryMealState extends State<CategoryMeal> {
   // Satu variabel untuk menampung Future dan data kategori
-  late Future<List<Category>?> _dataMeal;
+  late Future<CategoryModel> _dataMeal;
 
   // Fungsi mengambil data API
-  Future<List<Category>?> _getDataMeal() async {
+  Future<CategoryModel> _getDataMeal() async {
     try {
       final response = await http.get(
         Uri.parse("https://www.themealdb.com/api/json/v1/1/categories.php"),
       );
 
-      final hasil = modelCategoriesFromJson(response.body);
+      // final hasil = modelCategoriesFromJson(response.body);
 
-      return hasil.categories;
+      return categoryModelFromJson(response.body);
     } catch (e) {
-      return null;
+      return throw Exception('Gagal mengambil data');
     }
   }
 
@@ -40,7 +40,7 @@ class _CategoryMealState extends State<CategoryMeal> {
     return Scaffold(
       appBar: AppBar(title: Text("Kategori Makanan")),
 
-      body: FutureBuilder<List<Category>?>(
+      body: FutureBuilder<CategoryModel>(
         future: _dataMeal,
         builder: (context, snapshot) {
           // Loading
@@ -52,11 +52,12 @@ class _CategoryMealState extends State<CategoryMeal> {
             return Center(child: Text("Terjadi kesalahan mengambil data"));
           }
           // Data kosong
-          else if (!snapshot.hasData || snapshot.data!.isEmpty) {
+          else if (!snapshot.hasData || snapshot.data!.categories.isEmpty) {
             return Center(child: Text("Tidak ada data kategori"));
           }
           // Menampilkan data
           else {
+            final data = snapshot.data!.categories;
             return GridView.builder(
               padding: EdgeInsets.all(10),
               gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
@@ -65,10 +66,10 @@ class _CategoryMealState extends State<CategoryMeal> {
                 mainAxisSpacing: 10,
               ),
 
-              itemCount: snapshot.data!.length,
+              itemCount: data.length,
 
               itemBuilder: (context, index) {
-                Category item = snapshot.data![index];
+                Category item = data[index];
 
                 return Card(
                   child: Column(
