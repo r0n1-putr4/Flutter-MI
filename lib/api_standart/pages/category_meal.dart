@@ -20,8 +20,6 @@ class _CategoryMealState extends State<CategoryMeal> {
         Uri.parse("https://www.themealdb.com/api/json/v1/1/categories.php"),
       );
 
-      // final hasil = modelCategoriesFromJson(response.body);
-
       return categoryModelFromJson(response.body);
     } catch (e) {
       return throw Exception('Gagal mengambil data');
